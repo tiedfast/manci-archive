@@ -1,0 +1,485 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0b0b0d;
+    color: #eeeaf2;
+    font-family: Georgia, serif;
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px;
+}
+
+/* Introduction */
+
+header {
+    text-align: center;
+    padding: 50px 0;
+}
+
+h1 {
+    font-size: clamp(45px, 10vw, 120px);
+    font-weight: normal;
+    letter-spacing: -4px;
+    margin: 0;
+}
+
+h1 em {
+    color: #c4a7e7;
+}
+
+.subtitle {
+    font-family: "Courier New", monospace;
+    font-size: 22px;
+    color: #e2d2f5;
+    margin-top: 20px;
+}
+
+.description {
+    font-family: "Courier New", monospace;
+    font-size: 17px;
+    color: #a39daa;
+    margin-top: 35px;
+    line-height: 1.6;
+}
+
+/* Latest entries */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #493b54;
+    padding: 20px 0;
+}
+
+h2 {
+    font-size: 38px;
+    font-weight: normal;
+    font-style: italic;
+    color: #e2d2f5;
+    margin: 0;
+}
+
+button {
+    background: none;
+    border: none;
+    color: #c4a7e7;
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    color: white;
+}
+
+/* Three entries */
+
+.posts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+article {
+    cursor: pointer;
+}
+
+.cover {
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity 0.3s;
+}
+
+article:hover .cover {
+    opacity: 0.75;
+}
+
+.category {
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #c4a7e7;
+    margin-bottom: 8px;
+}
+
+h3 {
+    font-size: 30px;
+    font-weight: normal;
+    margin: 0;
+}
+
+article:hover h3 {
+    color: #c4a7e7;
+}
+
+/* Vinyl record */
+
+.music-cover {
+    background-color: #33283e;
+}
+
+.record {
+    width: 60%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        circle,
+        #121014 0px,
+        #121014 5px,
+        #302735 6px,
+        #121014 7px
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 1s;
+}
+
+.record-center {
+    width: 32%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #c4a7e7;
+    display: grid;
+    place-items: center;
+}
+
+.record-center::after {
+    content: "";
+    width: 20%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #121014;
+}
+
+article:hover .record {
+    transform: rotate(90deg);
+}
+
+/* Polaroid */
+
+.favorites-cover {
+    background-color: #55445e;
+}
+
+.polaroid {
+    width: 52%;
+    aspect-ratio: 0.9;
+    background: #e2d2f5;
+    padding: 10px 10px 25px;
+    transform: rotate(-8deg);
+    transition: transform 0.3s;
+}
+
+.polaroid-picture {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        145deg,
+        #a18ab5,
+        #42364e
+    );
+}
+
+article:hover .polaroid {
+    transform: rotate(0deg);
+}
+
+/* Journal */
+
+.journal-cover {
+    background-color: #29262e;
+}
+
+.notebook {
+    width: 45%;
+    aspect-ratio: 0.8;
+    background: #c5b4d8;
+    border-left: 9px solid #75608e;
+    padding: 25px 15px;
+    transform: rotate(7deg);
+    transition: transform 0.3s;
+}
+
+.notebook span {
+    display: block;
+    height: 2px;
+    background: #80718f;
+    margin-bottom: 13px;
+}
+
+.notebook span:last-child {
+    width: 65%;
+}
+
+article:hover .notebook {
+    transform: rotate(0deg);
+}
+
+/* Reading window */
+
+dialog {
+    background: #151318;
+    color: #eeeaf2;
+    border: 1px solid #493b54;
+    padding: 40px;
+    width: 90%;
+    max-width: 650px;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+dialog p {
+    font-size: 18px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.close {
+    float: right;
+    font-size: 28px;
+}
+
+/* Mobile version */
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
+    header {
+        padding: 35px 0;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .posts {
+        gap: 12px;
+    }
+
+    h3 {
+        font-size: 18px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    button {
+        font-size: 11px;
+    }
+
+    .category {
+        font-size: 10px;
+    }
+
+    .notebook {
+        padding: 10px 6px;
+        border-left-width: 4px;
+    }
+
+    .notebook span {
+        margin-bottom: 5px;
+    }
+
+    .polaroid {
+        padding: 4px 4px 10px;
+    }
+}
+
+
+/* Music page */
+
+.music-page {
+    max-width: 850px;
+}
+
+.back-link {
+    color: #c4a7e7;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.music-page header {
+    padding: 60px 0;
+}
+
+.music-page h1 {
+    font-size: clamp(45px, 10vw, 100px);
+}
+
+.rotation-date {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    color: #a39daa;
+}
+
+/* Current rotation */
+
+.track {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 20px 0;
+    border-bottom: 1px solid #302638;
+}
+
+.track-number {
+    color: #a39daa;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+}
+
+.track img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.track img:hover {
+    transform: scale(1.05);
+}
+
+.track-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.track-info h3 {
+    font-size: 23px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.track-info p {
+    color: #a39daa;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+.track a {
+    color: #c4a7e7;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.track a:hover {
+    text-decoration: underline;
+    color: white;
+}
+
+.music-note {
+    text-align: center;
+    color: #a39daa;
+    font-style: italic;
+    font-size: 14px;
+    padding: 30px 0;
+}
+
+/* Mobile music page */
+
+@media (max-width: 600px) {
+    .track {
+        gap: 12px;
+    }
+
+    .track img {
+        width: 65px;
+        height: 65px;
+    }
+
+    .track-info h3 {
+        font-size: 16px;
+    }
+
+    .track-info p {
+        font-size: 11px;
+    }
+
+    .track a {
+        font-size: 10px;
+    }
+
+    .rotation-date {
+        font-size: 10px;
+    }
+}
+
+/* Music preview effects */
+
+.track img {
+    cursor: pointer;
+    transition: box-shadow 0.4s ease,
+                transform 0.4s ease;
+}
+
+.track.playing img {
+    box-shadow: 0 0 20px rgba(203, 177, 237, 0.6);
+    transform: scale(1.05);
+}
+
+
+.track.playing h3::after {
+    content: "";
+    display: inline-block;
+    width: 25px;
+    height: 18px;
+    margin-left: 10px;
+    vertical-align: middle;
+
+    background:
+        linear-gradient(#cbb1ed, #cbb1ed) 0 center,
+        linear-gradient(#cbb1ed, #cbb1ed) 5px center,
+        linear-gradient(#cbb1ed, #cbb1ed) 10px center,
+        linear-gradient(#cbb1ed, #cbb1ed) 15px center,
+        linear-gradient(#cbb1ed, #cbb1ed) 20px center;
+
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 0 5px #cbb1ed);
+    animation: soundwave 0.8s infinite alternate ease-in-out;
+}
+
+@keyframes soundwave {
+    0% {
+        background-size: 3px 5px, 3px 14px,
+                         3px 8px, 3px 18px, 3px 6px;
+    }
+
+    50% {
+        background-size: 3px 14px, 3px 5px,
+                         3px 18px, 3px 7px, 3px 12px;
+    }
+
+    100% {
+        background-size: 3px 8px, 3px 18px,
+                         3px 5px, 3px 12px, 3px 16px;
+    }
+}

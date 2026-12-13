@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>on repeat — manci</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="music-page">
+
+    <a class="back-link" href="index.html">← back home</a>
+
+    <header>
+        <h1><em>on repeat.</em></h1>
+        <p class="subtitle">
+            songs i've been playing an unhealthy amount.
+        </p>
+    </header>
+
+    <main>
+
+        <div class="section-heading">
+            <h2>current rotation</h2>
+            <span class="rotation-date">DEC 2026</span>
+        </div>
+
+        <div class="track-list">
+
+            <div class="track">
+                <span class="track-number">01</span>
+                <img src="images/tailor.jpg" alt="tailor cover" id="tailor-cover">
+                <div class="track-info">
+                    <h3>tailor</h3>
+                    <p>Bby Kell</p>
+                </div>
+                <a href="https://open.spotify.com/search/tailor%20Bby%20Kell"
+                   target="_blank" rel="noopener noreferrer">listen ↗</a>
+            </div>
+
+            <div class="track">
+                <span class="track-number">02</span>
+                <img src="images/wyo.jpg" alt="WYO / RIP TRIS cover">
+                <div class="track-info">
+                    <h3>WYO / RIP TRIS</h3>
+                    <p>sixbill</p>
+                </div>
+                <a href="https://open.spotify.com/search/WYO%20RIP%20TRIS%20sixbill"
+                   target="_blank" rel="noopener noreferrer">listen ↗</a>
+            </div>
+
+            <div class="track">
+                <span class="track-number">03</span>
+                <img src="images/miami-zoes.jpg" alt="MIAMI ZOES cover">
+                <div class="track-info">
+                    <h3>MIAMI ZOES</h3>
+                    <p>Baby Osamaa</p>
+                </div>
+                <a href="https://open.spotify.com/search/MIAMI%20ZOES%20Baby%20Osamaa"
+                   target="_blank" rel="noopener noreferrer">listen ↗</a>
+            </div>
+
+            <div class="track">
+                <span class="track-number">04</span>
+                <img src="images/maui-wowie.jpg" alt="MAUI WOWIE cover">
+                <div class="track-info">
+                    <h3>MAUI WOWIE</h3>
+                    <p>BabyBartier</p>
+                </div>
+                <a href="https://open.spotify.com/search/MAUI%20WOWIE%20BabyBartier"
+                   target="_blank" rel="noopener noreferrer">listen ↗</a>
+            </div>
+
+            <div class="track">
+                <span class="track-number">05</span>
+                <img src="images/in-loading.jpg" alt="In Loading cover">
+                <div class="track-info">
+                    <h3>In Loading</h3>
+                    <p>Diorvsyou</p>
+                </div>
+                <a href="https://open.spotify.com/search/In%20Loading%20Diorvsyou"
+                   target="_blank" rel="noopener noreferrer">listen ↗</a>
+            </div>
+
+        </div>
+
+        <p class="music-note">
+            
+        </p>
+
+    </main>
+<script>
+    const songs = {
+        "tailor.jpg": "tailor baby kell.mp3",
+        "wyo.jpg": "wyo.mp3",
+        "miami-zoes.jpg": "miami-zoes.mp3",
+        "maui-wowie.jpg": "maui-wowie.mp3",
+        "in-loading.jpg": "in-loading.mp3"
+    };
+
+    let currentAudio = null;
+    let currentTrack = null;
+
+    function stopSong() {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+        }
+
+        if (currentTrack) {
+            currentTrack.classList.remove("playing");
+        }
+
+        currentAudio = null;
+        currentTrack = null;
+    }
+
+    document.querySelectorAll(".track").forEach(track => {
+        const cover = track.querySelector("img");
+        const filename = cover.getAttribute("src").split("/").pop();
+
+        if (!songs[filename]) return;
+
+        const audio = new Audio("audio/" + songs[filename]);
+        audio.volume = 0.5;
+
+        function playSong() {
+            stopSong();
+
+            currentAudio = audio;
+            currentTrack = track;
+
+            track.classList.add("playing");
+
+            audio.play().catch(error => {
+                console.log(error);
+                if (currentAudio === audio) stopSong();
+            });
+        }
+
+        cover.addEventListener("pointerenter", event => {
+            if (event.pointerType === "mouse") {
+                playSong();
+            }
+        });
+
+        cover.addEventListener("pointerleave", event => {
+            if (event.pointerType === "mouse" &&
+                currentAudio === audio) {
+                stopSong();
+            }
+        });
+
+        cover.addEventListener("click", () => {
+            if (currentAudio === audio) {
+                stopSong();
+            } else {
+                playSong();
+            }
+        });
+
+        audio.addEventListener("ended", () => {
+            if (currentAudio === audio) stopSong();
+        });
+    });
+</script>
+</body>
+</html>

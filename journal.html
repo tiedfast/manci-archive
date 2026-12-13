@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>life, lately.</title>
+
+    <style>
+        body {
+            background: #0e0e10;
+            color: #eeeeee;
+            font-family: monospace;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .back {
+            color: #cbb1ed;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(48px, 9vw, 100px);
+            font-style: italic;
+            font-weight: normal;
+            color: #cbb1ed;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            font-size: 15px;
+            margin-bottom: 65px;
+        }
+
+        .camera-roll {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .section-title {
+            color: #cbb1ed;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .gallery img {
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        @media (hover: hover) {
+            .gallery img:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 0 20px #cbb1ed55;
+            }
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 8px;
+            touch-action: pan-y;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 35px;
+        }
+
+        button {
+            background: none;
+            border: none;
+            color: #cbb1ed;
+            cursor: pointer;
+            font-size: 28px;
+        }
+
+        .previous {
+            position: absolute;
+            left: 10px;
+        }
+
+        .next {
+            position: absolute;
+            right: 10px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px;
+            }
+
+            .gallery {
+                gap: 10px;
+            }
+
+            .subtitle {
+                font-size: 12px;
+                margin-bottom: 40px;
+            }
+
+            .gallery img {
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="index.html" class="back">← back home</a>
+
+    <h1>life, lately.</h1>
+
+    
+
+    <section class="camera-roll">
+
+        <p class="section-title">from my camera roll</p>
+
+        <div class="gallery">
+
+            <img src="images/journal/image 2.JPG"
+                 alt="sunset"
+                 onclick="openPhoto(0)">
+
+            <img src="images/journal/image 1.JPG"
+                 alt="kitchen candid"
+                 onclick="openPhoto(1)">
+            <img src="images/journal/image 3.JPG"
+                alt="another memory"
+                onclick="openPhoto(2)">
+                <img src="images/journal/image 4.JPG"
+                alt="another memory"
+                onclick="openPhoto(3)">
+
+        </div>
+
+    </section>
+
+    <div class="lightbox" id="lightbox">
+
+        <button class="close" onclick="closePhoto()">×</button>
+
+        <button class="previous" onclick="changePhoto(-1)">‹</button>
+
+        <img id="largePhoto" alt="camera roll photo">
+
+        <button class="next" onclick="changePhoto(1)">›</button>
+
+    </div>
+
+    <script>
+        const photos = document.querySelectorAll(".gallery img");
+        const lightbox = document.getElementById("lightbox");
+        const largePhoto = document.getElementById("largePhoto");
+
+        let currentPhoto = 0;
+        let startX = 0;
+
+        function openPhoto(index) {
+            currentPhoto = index;
+            largePhoto.src = photos[index].src;
+            lightbox.style.display = "flex";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closePhoto() {
+            lightbox.style.display = "none";
+            document.body.style.overflow = "";
+        }
+
+        function changePhoto(direction) {
+            currentPhoto = (currentPhoto + direction + photos.length)
+                           % photos.length;
+
+            largePhoto.src = photos[currentPhoto].src;
+        }
+
+        largePhoto.addEventListener("touchstart", function(event) {
+            startX = event.touches[0].clientX;
+        });
+
+        largePhoto.addEventListener("touchend", function(event) {
+            let endX = event.changedTouches[0].clientX;
+
+            if (startX - endX > 50) {
+                changePhoto(1);
+            }
+
+            if (endX - startX > 50) {
+                changePhoto(-1);
+            }
+        });
+
+        lightbox.addEventListener("click", function(event) {
+            if (event.target === lightbox) {
+                closePhoto();
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (lightbox.style.display !== "flex") return;
+
+            if (event.key === "Escape") closePhoto();
+            if (event.key === "ArrowRight") changePhoto(1);
+            if (event.key === "ArrowLeft") changePhoto(-1);
+        });
+    </script>
+
+</body>
+</html>

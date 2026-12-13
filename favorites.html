@@ -1,0 +1,663 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>things i love.</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #000;
+            color: #cbb1ed;
+            margin: 0;
+        }
+
+        .favorites-page {
+            min-height: 100vh;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+
+        .favorites-back {
+            color: #cbb1ed;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .favorites-heading {
+            text-align: center;
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-weight: normal;
+            font-size: 48px;
+            margin-top: 45px;
+        }
+
+        .floating-world {
+            position: relative;
+            max-width: 850px;
+            height: 570px;
+            margin: auto;
+        }
+
+        .floating-item {
+            position: absolute;
+            background: none;
+            border: none;
+            color: #cbb1ed;
+            cursor: pointer;
+            padding: 0;
+            width: 170px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-item svg {
+            width: 100%;
+            overflow: visible;
+            transition: transform 0.4s, filter 0.4s;
+        }
+
+        .floating-item:hover svg,
+        .floating-item:focus-visible svg {
+            transform: scale(1.12);
+            filter: drop-shadow(0 0 18px #b48be8);
+        }
+
+        .floating-item span {
+            display: block;
+            margin-top: 12px;
+            font-family: monospace;
+            font-size: 13px;
+            transition: text-shadow 0.3s;
+        }
+
+        .floating-item:hover span {
+            text-shadow: 0 0 12px #cbb1ed;
+        }
+
+        .matcha {
+            top: 30px;
+            left: 10%;
+        }
+
+        .basketball {
+            top: 75px;
+            right: 10%;
+            animation-delay: -1.5s;
+        }
+
+        .anime {
+            top: 300px;
+            left: calc(50% - 85px);
+            animation-delay: -2.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .sparkle {
+            fill: #cbb1ed;
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: twinkle 2.5s ease-in-out infinite;
+        }
+
+        .sparkle:nth-of-type(even) {
+            animation-delay: -1.2s;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.35;
+                transform: scale(0.75);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.15);
+            }
+        }
+
+        .favorite-detail {
+            max-width: 600px;
+            margin: 60px auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .favorite-detail h1 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            font-style: italic;
+            font-weight: normal;
+        }
+
+        .favorite-detail h2 {
+            font-size: 13px;
+            font-weight: normal;
+            color: #947da9;
+            margin-top: 40px;
+        }
+
+        .favorite-detail h3 {
+            font-weight: normal;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .favorite-detail p {
+            color: #ddd;
+            line-height: 1.7;
+        }
+
+        .favorite-detail li {
+            margin: 20px 0;
+            font-size: 22px;
+        }
+
+        .detail-back {
+            background: none;
+            border: none;
+            color: #cbb1ed;
+            cursor: pointer;
+            padding: 0;
+            font-size: 13px;
+        }
+
+        .favorites-page [hidden] {
+            display: none !important;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .favorites-page {
+                padding: 24px;
+            }
+
+            .favorites-heading {
+                font-size: 36px;
+            }
+
+            .floating-item {
+                width: 120px;
+            }
+
+            .matcha {
+                left: 2%;
+            }
+
+            .basketball {
+                right: 2%;
+            }
+
+            .anime {
+                top: 260px;
+                left: calc(50% - 60px);
+            }
+
+            .floating-world {
+                height: 460px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .floating-item, .sparkle, .favorite-detail {
+                animation: none;
+            }
+        }
+        #drinks h1 {
+    margin-bottom: 30px;
+}
+.anime-list {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    margin-top: 35px;
+}
+
+.anime-entry {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.anime-entry img {
+    width: 120px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.anime-entry img:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 20px #cbb1ed80;
+}
+
+.anime-entry h3 {
+    color: #cbb1ed;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    margin: 0 0 10px;
+}
+
+.anime-entry p {
+    color: #b5b5b5;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .anime-entry {
+        gap: 15px;
+    }
+
+    .anime-entry img {
+        width: 90px;
+    }
+
+    .anime-entry h3 {
+        font-size: 19px;
+    }
+
+    .anime-entry p {
+        font-size: 12px;
+    }
+}
+.basketball-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 25px 0;
+    font-size: 23px;
+}
+
+.basketball-row img {
+    width: 100px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.basketball-row.team img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+    </style>
+</head>
+
+<body>
+<main class="favorites-page">
+
+    <section id="favorites-main">
+
+    <a href="index.html" class="favorites-back">
+        ← back home
+    </a>
+
+        <h1 class="favorites-heading">things i love.</h1>
+
+        <div class="floating-world">
+
+            <!-- MATCHA -->
+            <button class="floating-item matcha"
+                    onclick="showFavorite('drinks')">
+
+                <svg viewBox="0 0 140 170">
+
+                    <g transform="rotate(-9 70 85)">
+                        <path d="M78 42 L96 9"
+                              stroke="#bba2dd"
+                              stroke-width="9"
+                              stroke-linecap="round"/>
+
+                        <path d="M29 44 L40 144
+                                 Q70 156 100 144 L111 44 Z"
+                              fill="#e3e7ce"/>
+
+                        <path d="M34 57 L40 104
+                                 Q70 91 103 107 L107 57 Z"
+                              fill="#8da96d"/>
+
+                        <rect x="25" y="38" width="90"
+                              height="15" rx="6"
+                              fill="#c7d4b4"/>
+
+                        <rect x="45" y="61" width="20"
+                              height="22" rx="5"
+                              fill="#dce8c6"/>
+
+                        <rect x="77" y="67" width="18"
+                              height="20" rx="5"
+                              fill="#dce8c6"/>
+
+                        <ellipse cx="57" cy="119"
+                                 rx="3" ry="4" fill="#343c30"/>
+
+                        <ellipse cx="84" cy="119"
+                                 rx="3" ry="4" fill="#343c30"/>
+
+                        <path d="M65 126 Q70 133 76 126"
+                              fill="none" stroke="#343c30"
+                              stroke-width="2"/>
+
+                        <ellipse cx="48" cy="128"
+                                 rx="7" ry="4" fill="#e8b4ba"/>
+
+                        <ellipse cx="93" cy="128"
+                                 rx="7" ry="4" fill="#e8b4ba"/>
+                    </g>
+
+                    <path class="sparkle"
+                          d="M15 17 Q17 28 26 30
+                             Q17 32 15 43 Q13 32 4 30
+                             Q13 28 15 17 Z"/>
+
+                    <path class="sparkle"
+                          d="M124 96 Q126 105 134 107
+                             Q126 109 124 118 Q122 109 114 107
+                             Q122 105 124 96 Z"/>
+                </svg>
+
+                <span>fun drinks</span>
+            </button>
+
+            <!-- BASKETBALL -->
+            <button class="floating-item basketball"
+                    onclick="showFavorite('basketball')">
+
+                <svg viewBox="0 0 140 170">
+
+                    <g transform="rotate(17 70 85)">
+                        <circle cx="70" cy="85" r="52"
+                                fill="#c58150"
+                                stroke="#e1a574"
+                                stroke-width="2"/>
+
+                        <path d="M18 85 H122 M70 33 V137
+                                 M32 49 Q94 85 32 121
+                                 M108 49 Q46 85 108 121"
+                              stroke="#4b3026"
+                              stroke-width="3"
+                              fill="none"/>
+
+                        <path d="M31 70 Q36 48 57 44"
+                              stroke="#e9b58b"
+                              stroke-width="3"
+                              stroke-linecap="round"
+                              fill="none"/>
+                    </g>
+
+                    <path class="sparkle"
+                          d="M121 15 Q123 26 133 28
+                             Q123 30 121 41 Q119 30 109 28
+                             Q119 26 121 15 Z"/>
+
+                    <path class="sparkle"
+                          d="M16 125 Q18 134 26 136
+                             Q18 138 16 147 Q14 138 6 136
+                             Q14 134 16 125 Z"/>
+                </svg>
+
+                <span>basketball</span>
+            </button>
+
+            <!-- SAITAMA -->
+            <button class="floating-item anime"
+                    onclick="showFavorite('anime')">
+
+                <svg viewBox="0 0 140 180">
+
+                    <g transform="translate(10 2)">
+                        <path d="M38 68 Q15 91 4 152
+                                 L112 152 Q100 96 78 68 Z"
+                              fill="#e8e5df"/>
+
+                        <path d="M35 70 L14 111 L30 121
+                                 L43 99 L39 143 H79
+                                 L75 99 L90 121 L106 111
+                                 L83 70 Z"
+                              fill="#e2b94f"/>
+
+                        <path d="M40 137 L37 160 H52
+                                 L59 143 L67 160 H82 L78 137"
+                              fill="#e2b94f"/>
+
+                        <path d="M36 155 H52 V174 H31 Z
+                                 M67 155 H82 L88 174 H67 Z"
+                              fill="#b44b48"/>
+
+                        <path d="M15 107 L8 121 L25 130
+                                 L33 116 M88 116 L96 130
+                                 L113 121 L105 107"
+                              fill="#b44b48"/>
+
+                        <rect x="39" y="131" width="40"
+                              height="8" fill="#393939"/>
+
+                        <circle cx="59" cy="135" r="5"
+                                fill="#e7d8a2"/>
+
+                        <ellipse cx="59" cy="39"
+                                 rx="28" ry="33"
+                                 fill="#f0d5b8"/>
+
+                        <path d="M43 35 L51 37
+                                 M67 37 L75 35"
+                              stroke="#57463a"
+                              stroke-width="2"/>
+
+                        <circle cx="48" cy="43" r="2.5"
+                                fill="#40362d"/>
+
+                        <circle cx="70" cy="43" r="2.5"
+                                fill="#40362d"/>
+
+                        <path d="M54 55 H64"
+                              stroke="#40362d"
+                              stroke-width="1.5"/>
+
+                        <circle cx="39" cy="76" r="4"
+                                fill="#6d6d6d"/>
+
+                        <circle cx="79" cy="76" r="4"
+                                fill="#6d6d6d"/>
+                    </g>
+
+                    <path class="sparkle"
+                          d="M18 20 Q20 30 29 32
+                             Q20 34 18 44 Q16 34 7 32
+                             Q16 30 18 20 Z"/>
+
+                    <path class="sparkle"
+                          d="M123 60 Q125 70 134 72
+                             Q125 74 123 84 Q121 74 112 72
+                             Q121 70 123 60 Z"/>
+                </svg>
+
+                <span>anime</span>
+            </button>
+
+        </div>
+    </section>
+
+    <!-- DRINKS SECTION -->
+    <section id="drinks" class="favorite-detail" hidden>
+
+        <button class="detail-back" onclick="goBack()">
+            ← back to things i love
+        </button>
+
+        <h1>My Favorite Drinks</h1>
+
+
+        <h3>Project Matcha</h3>
+        <p>earl grey matcha</p>
+
+        <h3>Bubble n Tea</h3>
+        <p>jasmine milk tea with jelly</p>
+
+        <h3>Dutch Bros</h3>
+        <p>pink flamingo double blended rebel
+           with strawberry popping boba</p>
+
+    </section>
+
+    <!-- BASKETBALL SECTION -->
+    <section id="basketball" class="favorite-detail" hidden>
+
+        <button class="detail-back" onclick="goBack()">
+            ← back to things i love
+        </button>
+
+        <h1>Basketball</h1>
+
+        <h2>my favorite players</h2>
+
+    <div class="basketball-row">
+        <img src="images/basketball/kd.jpg">
+        <span>Kevin Durant</span>
+    </div>
+
+    <div class="basketball-row">
+        <img src="images/basketball/bones.jpg">
+        <span>Bones Hyland</span>
+    </div>
+
+    <div class="basketball-row">
+        <img src="images/basketball/dirk.jpg">
+        <span>Dirk Nowitzki</span>
+    </div>
+
+    <h2>my favorite teams</h2>
+
+    <div class="basketball-row team">
+        <img src="images/basketball/wolves.jpg">
+        <span>Minnesota Timberwolves</span>
+    </div>
+
+    <div class="basketball-row team">
+        <img src="images/basketball/spurs.jpg">
+        <span>San Antonio Spurs</span>
+    </div>
+
+    <div class="basketball-row team">
+        <img src="images/basketball/trail.jpg">
+        <span>Portland Trail Blazers</span>
+    </div>
+
+        
+
+    <!-- ANIME SECTION -->
+    <section id="anime" class="favorite-detail" hidden>
+
+        <button class="detail-back" onclick="goBack()">
+            ← back to things i love
+        </button>
+
+        <h1>My Top 5 Animes</h1>
+        <div class="anime-list">
+
+    <div class="anime-entry">
+        <img src="images/anime/one-punch-man.jpg"
+             alt="One Punch Man">
+        <div>
+            <h3>01. One Punch Man</h3>
+            <p>Absolute blassic, saitama is so funny and he's an OP
+                character, how can you hate on such a humble guy.</p>
+        </div>
+    </div>
+
+    <div class="anime-entry">
+        <img src="images/anime/sakamoto-days.jpg"
+             alt="Sakamoto Days">
+        <div>
+            <h3>02. Sakamoto Days</h3>
+            <p>I need my future husband to be just like sakamoto.
+                I love all the characters in this anime.</p>
+        </div>
+    </div>
+
+    <div class="anime-entry">
+        <img src="images/anime/juju.jpg"
+             alt="Jujutsu Kaisen">
+        <div>
+            <h3>03. Jujutsu Kaisen</h3>
+            <p>The fight scenes are insane and there's so much going on
+                in this anime but all the characters are so slimey.
+            </p>
+        </div>
+    </div>
+
+    <div class="anime-entry">
+        <img src="images/anime/hunter.jpg"
+             alt="Hunter x Hunter">
+        <div>
+            <h3>04. Hunter x Hunter</h3>
+            <p>Gon and Killua are so cute and i like how their 
+                friendship progresses. Every character in this anime is tuff.</p>
+        </div>
+    </div>
+
+    <div class="anime-entry">
+        <img src="images/anime/kiss.jpg"
+             alt="Kiss Him, Not Me">
+        <div>
+            <h3>05. Kiss Him, Not Me</h3>
+            <p>This anime is so funny and definitely something i'd recommend if you want a lighthearted romance anime. </p>
+        </div>
+    </div>
+
+</div>
+
+
+    </section>
+
+</main>
+
+<script>
+    function showFavorite(section) {
+        document.getElementById("favorites-main").hidden = true;
+
+        document.querySelectorAll(".favorite-detail").forEach(
+            function(detail) {
+                detail.hidden = true;
+            }
+        );
+
+        document.getElementById(section).hidden = false;
+        window.scrollTo(0, 0);
+    }
+
+    function goBack() {
+        document.querySelectorAll(".favorite-detail").forEach(
+            function(detail) {
+                detail.hidden = true;
+            }
+        );
+
+        document.getElementById("favorites-main").hidden = false;
+    }
+</script>
+
+</body>
+</html>

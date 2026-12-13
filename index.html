@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>manci's corner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>hi, i'm <em>manci</em></h1>
+        <p class="subtitle">things i love, lately and always. </p>
+        <p class="description">
+            a little bit of everything, in no particular order.
+        </p>
+    </header>
+
+    <main>
+
+        <div class="section-heading">
+            <h2>lately...</h2>
+            <button id="view-all">view all entries ↗</button>
+        </div>
+
+        <div class="posts">
+
+            <article onclick="window.location.href='music.html'">
+                <div class="cover music-cover">
+                    <div class="record">
+                        <div class="record-center"></div>
+                    </div>
+                </div>
+                <p class="category">MUSIC</p>
+                <h3>on repeat</h3>
+            </article>
+
+            <article onclick="window.location.href='favorites.html'">
+                <div class="cover favorites-cover">
+                    <div class="polaroid">
+                        <div class="polaroid-picture"></div>
+                    </div>
+                </div>
+                <p class="category">FAVORITES</p>
+                <h3>things i love</h3>
+            </article>
+
+            <article onclick="window.location.href='journal.html'">
+                <div class="cover journal-cover">
+                    <div class="notebook">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <p class="category">JOURNAL</p>
+                <h3>life lately</h3>
+            </article>
+
+        </div>
+
+    </main>
+
+    <dialog id="post-dialog">
+        <button class="close" onclick="closePost()">×</button>
+        <h2 id="post-title"></h2>
+        <p id="post-content"></p>
+    </dialog>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
