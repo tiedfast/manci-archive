@@ -30,9 +30,4 @@ that felt more personal than a traditional portfolio.
 
 [Explore Manci Archive](https://tiedfast.github.io/manci-archive/)
 
-## ✦ Inspiration
-
-I wanted to create a little space online where I could express myself, share my interests, and experiment with web development.
----
-
 Designed & developed by Manci
